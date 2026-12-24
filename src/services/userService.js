@@ -229,10 +229,11 @@ export async function deleteItem(id) {
     .then(json => json)
     .catch(err => err);
   if (hasToken() && tokenData !== null) {
-    const response = await fetch(`${apiUrl}/seller-products/delete-product/${id}`, {
-      method: 'POST',
+    const response = await fetch(`${apiUrl}/seller-products/${id}`, {
+      method: 'DELETE',
       headers: {
         Authorization: `Bearer ${tokenData}`,
+        Accept: 'application/json',
       },
     })
       .then(res => res)

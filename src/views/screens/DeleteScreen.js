@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {SafeAreaView, StyleSheet, View, Text, Image ,Dimensions, TouchableOpacity} from 'react-native';
+import {SafeAreaView, StyleSheet, View, Text, Image ,Dimensions, TouchableOpacity, Alert} from 'react-native';
 import COLORS from '../../consts/colors';
 import {deleteItem} from '../../services/userService';
 
@@ -10,7 +10,7 @@ const DeleteScreen = ({navigation, route}) => {
 
   const PostDeleteItem = async ()=>{
   const res = await deleteItem(item.id);
-  if (res.status === 200) {
+  if (res && res.status === 200) {
     navigation.navigate('MyAccount');
   } else {
     setIsLoading(false);
