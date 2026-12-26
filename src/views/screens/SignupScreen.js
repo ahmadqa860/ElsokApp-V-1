@@ -133,7 +133,7 @@ const SignInScreen = ({navigation}) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor="#FF6347" barStyle="light-content" />
+      <StatusBar backgroundColor="#2563eb" barStyle="light-content" />
       <View style={styles.header}>
         <Text style={styles.text_header}>تسجيل مستخدم جديد</Text>
       </View>
@@ -251,7 +251,7 @@ const SignInScreen = ({navigation}) => {
             style={[
               styles.signIn,
               {
-                borderColor: '#FF6347',
+                borderColor: '#2563eb',
                 borderWidth: 1,
                 marginTop: 15,
               },
@@ -261,7 +261,7 @@ const SignInScreen = ({navigation}) => {
               style={[
                 styles.textSign,
                 {
-                  color: '#FF6347',
+                  color: '#2563eb',
                 },
               ]}>
               أكمل
@@ -273,7 +273,7 @@ const SignInScreen = ({navigation}) => {
             style={[
               styles.signIn,
               {
-                borderColor: '#FF6347',
+                borderColor: '#2563eb',
                 borderWidth: 1,
                 marginTop: 15,
               },
@@ -282,7 +282,7 @@ const SignInScreen = ({navigation}) => {
               style={[
                 styles.textSign,
                 {
-                  color: '#FF6347',
+                  color: '#2563eb',
                 },
               ]}>
               رجوع
@@ -299,7 +299,7 @@ export default SignInScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FF6347',
+    backgroundColor: '#2563eb',
   },
   header: {
     flex: 1,

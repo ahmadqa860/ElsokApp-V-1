@@ -15,7 +15,7 @@ import COLORS from '../../consts/colors';
 const AboutScreen = ({navigation}) => {
   return (
     <SafeAreaView style={style.container}>
-      <StatusBar backgroundColor="#FF6347" barStyle="light-content" />
+      <StatusBar backgroundColor="#2563eb" barStyle="light-content" />
       <ScrollView showsVerticalScrollIndicator={false} style={{marginBottom:1,top:-60}}>
         <View style={style.header}>
           <Image source={require('../../assets/bg-img/aboutPageHeader.png')} />
@@ -67,7 +67,7 @@ const style = StyleSheet.create({
     alignItems: 'center',
   },
   headerText:{
-    color: '#FF6347',
+    color: '#2563eb',
     fontSize: 26,
     fontWeight: 'bold',
   },

@@ -85,7 +85,7 @@ export default Test;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FF6347',
+    backgroundColor: '#2563eb',
   },
   card: {
     height: 80,
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
   panelButton: {
     padding: 13,
     borderRadius: 10,
-    backgroundColor: '#FF6347',
+    backgroundColor: '#2563eb',
     alignItems: 'center',
     marginVertical: 7,
   },
@@ -170,11 +170,11 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
   dropdownButtonText: {
-    color: '#FF6347',
+    color: '#2563eb',
     borderRadius: 20,
   },
   dropdownText: {
-    color: '#FF6347',
+    color: '#2563eb',
   },
   dropdownBorder: {
     borderRadius: 15,
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#dad3be',
     width: 350,
     borderRadius: 10,
-    borderColor: '#FF6347',
+    borderColor: '#2563eb',
     borderWidth: 1,
     marginVertical: 7,
   },

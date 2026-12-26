@@ -146,7 +146,7 @@ const SignInScreen = ({navigation}) => {
   return (
     <ScrollView>
       <View style={styles.container}>
-        <StatusBar backgroundColor="#FF6347" barStyle="light-content" />
+        <StatusBar backgroundColor="#2563eb" barStyle="light-content" />
         <View style={styles.header}>
           <Text style={styles.text_header}>أدخال المعلومات الشخصية</Text>
         </View>
@@ -295,7 +295,7 @@ const SignInScreen = ({navigation}) => {
               style={[
                 styles.signIn,
                 {
-                  borderColor: '#FF6347',
+                  borderColor: '#2563eb',
                   borderWidth: 1,
                   marginTop: 15,
                 },
@@ -305,7 +305,7 @@ const SignInScreen = ({navigation}) => {
                 style={[
                   styles.textSign,
                   {
-                    color: '#FF6347',
+                    color: '#2563eb',
                   },
                 ]}>
                 أكمل
@@ -317,7 +317,7 @@ const SignInScreen = ({navigation}) => {
               style={[
                 styles.signIn,
                 {
-                  borderColor: '#FF6347',
+                  borderColor: '#2563eb',
                   borderWidth: 1,
                   marginTop: 15,
                 },
@@ -326,7 +326,7 @@ const SignInScreen = ({navigation}) => {
                 style={[
                   styles.textSign,
                   {
-                    color: '#FF6347',
+                    color: '#2563eb',
                   },
                 ]}>
                 رجوع
@@ -344,7 +344,7 @@ export default SignInScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FF6347',
+    backgroundColor: '#2563eb',
   },
   categoriesListContainer: {
     paddingVertical: 30,
@@ -390,11 +390,11 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
   dropdownButtonText: {
-    color: '#FF6347',
+    color: '#2563eb',
     borderRadius: 20,
   },
   dropdownText: {
-    color: '#FF6347',
+    color: '#2563eb',
   },
   dropdownBorder: {
     borderRadius: 15,
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#dad3be',
     width: 350,
     borderRadius: 20,
-    borderColor: '#FF6347',
+    borderColor: '#2563eb',
     borderWidth: 1,
   },
   actionError: {

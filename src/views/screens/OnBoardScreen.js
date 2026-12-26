@@ -34,7 +34,7 @@ const OnBoardScreen = ({navigation}) => {
               textAlign: 'center',
               color: COLORS.grey,
             }}>
-            We help you to find best and delicious food
+            
           </Text>
         </View>
         <View style={style.indicatorContainer}>
@@ -44,7 +44,7 @@ const OnBoardScreen = ({navigation}) => {
         </View>
         <PrimaryButton
           onPress={() => navigation.navigate('Home')}
-          title="ابدأ الان"
+          title="دخول"
         />
       </View>
     </SafeAreaView>

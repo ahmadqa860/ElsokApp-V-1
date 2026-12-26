@@ -202,12 +202,12 @@ const AddProductScreen = ({navigation}) => {
             }}
             source={require('../../assets/elsokCover.jpg')}
           />
-          <ActivityIndicator size="large" color="#FF6347" />
+          <ActivityIndicator size="large" color="#2563eb" />
         </View>
       ) : (
         <ScrollView>
           <View style={styles.container}>
-            <StatusBar backgroundColor="#FF6347" barStyle="light-content" />
+            <StatusBar backgroundColor="#2563eb" barStyle="light-content" />
             <View style={styles.header}>
               <Text style={styles.text_header}>أضف منتج جديد</Text>
             </View>
@@ -413,7 +413,7 @@ const AddProductScreen = ({navigation}) => {
                   style={[
                     styles.signIn,
                     {
-                      borderColor: '#FF6347',
+                      borderColor: '#2563eb',
                       borderWidth: 1,
                       marginTop: 15,
                     },
@@ -423,7 +423,7 @@ const AddProductScreen = ({navigation}) => {
                     style={[
                       styles.textSign,
                       {
-                        color: '#FF6347',
+                        color: '#2563eb',
                       },
                     ]}>
                     أكمل
@@ -435,7 +435,7 @@ const AddProductScreen = ({navigation}) => {
                   style={[
                     styles.signIn,
                     {
-                      borderColor: '#FF6347',
+                      borderColor: '#2563eb',
                       borderWidth: 1,
                       marginTop: 15,
                     },
@@ -444,7 +444,7 @@ const AddProductScreen = ({navigation}) => {
                     style={[
                       styles.textSign,
                       {
-                        color: '#FF6347',
+                        color: '#2563eb',
                       },
                     ]}>
                     رجوع
@@ -470,7 +470,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#FF6347',
+    backgroundColor: '#2563eb',
   },
   card: {
     height: 80,
@@ -519,7 +519,7 @@ const styles = StyleSheet.create({
   panelButton: {
     padding: 13,
     borderRadius: 10,
-    backgroundColor: '#FF6347',
+    backgroundColor: '#2563eb',
     alignItems: 'center',
     marginVertical: 7,
   },
@@ -555,11 +555,11 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
   dropdownButtonText: {
-    color: '#FF6347',
+    color: '#2563eb',
     borderRadius: 20,
   },
   dropdownText: {
-    color: '#FF6347',
+    color: '#2563eb',
   },
   dropdownBorder: {
     borderRadius: 15,
@@ -568,7 +568,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#dad3be',
     width: 350,
     borderRadius: 10,
-    borderColor: '#FF6347',
+    borderColor: '#2563eb',
     borderWidth: 1,
     marginVertical: 7,
   },

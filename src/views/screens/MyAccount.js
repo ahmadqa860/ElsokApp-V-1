@@ -36,7 +36,7 @@ const MyAccount = ({navigation}) => {
   
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor="#FF6347" barStyle="light-content" />
+      <StatusBar backgroundColor="#2563eb" barStyle="light-content" />
       <View style={styles.header}>
         {userData && (
           <Text style={styles.text_header}>{userData.name} مرحبا بك</Text>
@@ -99,7 +99,7 @@ const MyAccount = ({navigation}) => {
             style={[
               styles.signIn,
               {
-                borderColor: '#FF6347',
+                borderColor: '#2563eb',
                 borderWidth: 1,
                 marginTop: 15,
               },
@@ -108,7 +108,7 @@ const MyAccount = ({navigation}) => {
               style={[
                 styles.textSign,
                 {
-                  color: '#FF6347',
+                  color: '#2563eb',
                 },
               ]}>
               منتجاتي
@@ -120,7 +120,7 @@ const MyAccount = ({navigation}) => {
             style={[
               styles.signIn,
               {
-                borderColor: '#FF6347',
+                borderColor: '#2563eb',
                 borderWidth: 1,
                 marginTop: 15,
               },
@@ -129,10 +129,50 @@ const MyAccount = ({navigation}) => {
               style={[
                 styles.textSign,
                 {
-                  color: '#FF6347',
+                  color: '#2563eb',
                 },
               ]}>
               أضف منتج
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('MyListingsScreen')}
+            style={[
+              styles.signIn,
+              {
+                borderColor: '#2563eb',
+                borderWidth: 1,
+                marginTop: 15,
+              },
+            ]}>
+            <Text
+              style={[
+                styles.textSign,
+                {
+                  color: '#2563eb',
+                },
+              ]}>
+              إعلاناتي
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('ListingFormScreen', {})}
+            style={[
+              styles.signIn,
+              {
+                borderColor: '#2563eb',
+                borderWidth: 1,
+                marginTop: 15,
+              },
+            ]}>
+            <Text
+              style={[
+                styles.textSign,
+                {
+                  color: '#2563eb',
+                },
+              ]}>
+              أضف إعلان عقار
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -140,7 +180,7 @@ const MyAccount = ({navigation}) => {
             style={[
               styles.signIn,
               {
-                borderColor: '#FF6347',
+                borderColor: '#2563eb',
                 borderWidth: 1,
                 marginTop: 15,
               },
@@ -149,7 +189,7 @@ const MyAccount = ({navigation}) => {
               style={[
                 styles.textSign,
                 {
-                  color: '#FF6347',
+                  color: '#2563eb',
                 },
               ]}>
               تسجيل الخروج
@@ -166,7 +206,7 @@ export default MyAccount;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FF6347',
+    backgroundColor: '#2563eb',
   },
   header: {
     flex: 1,

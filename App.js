@@ -14,6 +14,10 @@ import OnBoardScreen from './src/views/screens/OnBoardScreen';
 import SignupScreen from './src/views/screens/SignupScreen';
 import ProfileScreen from './src/views/screens/ProfileScreen';
 import MyAccount from './src/views/screens/MyAccount';
+import ListingsScreen from './src/views/screens/ListingsScreen';
+import ListingDetailsScreen from './src/views/screens/ListingDetailsScreen';
+import MyListingsScreen from './src/views/screens/MyListingsScreen';
+import ListingFormScreen from './src/views/screens/ListingFormScreen';
 
 import Test from './src/views/screens/Test';
 
@@ -46,6 +50,10 @@ export default class App extends Component {
           <Stack.Screen name="SignupScreen" component={SignupScreen} />
           <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
           <Stack.Screen name="MyAccount" component={MyAccount} />
+          <Stack.Screen name="ListingsScreen" component={ListingsScreen} />
+          <Stack.Screen name="ListingDetailsScreen" component={ListingDetailsScreen} />
+          <Stack.Screen name="MyListingsScreen" component={MyListingsScreen} />
+          <Stack.Screen name="ListingFormScreen" component={ListingFormScreen} />
           
           <Stack.Screen name="Test" component={Test} />
         </Stack.Navigator>

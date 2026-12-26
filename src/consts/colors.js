@@ -1,10 +1,10 @@
 const COLORS = {
   white: '#FFF',
-  dark: '#000',
-  primary: '#F9813A',
-  secondary: '#fedac5',
-  light: '#E5E5E5',
-  grey: '#908e8c',
+  dark: '#0f172a',
+  primary: '#2563eb',
+  secondary: '#dbeafe',
+  light: '#f1f5f9',
+  grey: '#64748b',
 };
 
 export default COLORS;

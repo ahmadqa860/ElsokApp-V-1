@@ -4,7 +4,7 @@ import {StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import COLORS from '../../consts/colors';
 import {View, Image} from 'react-native';
-import HomeScreen from '../screens/HomeScreen';
+import ListingsScreen from '../screens/ListingsScreen';
 import SignIn from '../screens/SigninScreen';
 import MyAccount from '../screens/MyAccount';
 import AboutScreen from '../screens/AboutScreen';
@@ -94,7 +94,7 @@ const BottomNavigator = () => {
       )}
       <Tab.Screen
         name="الرئيسية"
-        component={HomeScreen}
+        component={ListingsScreen}
         options={{
           tabBarIcon: ({color}) => (
             <View style={style.homeIcon}>

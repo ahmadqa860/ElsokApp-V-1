@@ -74,7 +74,7 @@ const DeleteScreen = ({navigation, route}) => {
             style={[
               style.opacityButton,
               {
-                borderColor: '#FF6347',
+                borderColor: '#2563eb',
                 borderWidth: 1,
                 marginTop: 15,
               },
