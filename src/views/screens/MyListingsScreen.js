@@ -90,15 +90,6 @@ const MyListingsScreen = ({navigation}) => {
               {Number(item.price).toLocaleString('en')} {currencyLabel(item.currency)}
             </Text>
           </View>
-          <View
-            style={[
-              styles.statusBadge,
-              item.status === 'active' ? styles.statusActive : styles.statusInactive,
-            ]}>
-            <Text style={styles.statusText}>
-              {item.status === 'active' ? 'نشط' : 'غير نشط'}
-            </Text>
-          </View>
         </TouchableOpacity>
         <View style={styles.cardActions}>
           <TouchableOpacity
@@ -183,7 +174,7 @@ const styles = StyleSheet.create({
     height: 38,
     borderRadius: 19,
     justifyContent: 'center',
-    marginLeft: 10,
+    marginStart: 10,
   },
   addBtnText: {color: COLORS.white, fontWeight: 'bold', fontSize: 13},
   backBtn: {
@@ -216,10 +207,6 @@ const styles = StyleSheet.create({
   cardTitle: {fontSize: 15, fontWeight: 'bold', color: COLORS.dark},
   cardSub: {fontSize: 12, color: COLORS.grey, marginTop: 3},
   cardPrice: {fontSize: 14, fontWeight: 'bold', color: COLORS.primary, marginTop: 4},
-  statusBadge: {paddingHorizontal: 8, paddingVertical: 4, borderRadius: 10},
-  statusActive: {backgroundColor: '#dcfce7'},
-  statusInactive: {backgroundColor: '#fee2e2'},
-  statusText: {fontSize: 11, fontWeight: 'bold', color: COLORS.dark},
   cardActions: {
     flexDirection: 'row',
     borderTopWidth: 1,
@@ -233,7 +220,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   actionIcon: {height: 18, width: 18, tintColor: COLORS.dark},
-  actionText: {fontSize: 13, fontWeight: '600', color: COLORS.dark, marginLeft: 6},
+  actionText: {fontSize: 13, fontWeight: '600', color: COLORS.dark, marginStart: 6},
   emptyWrap: {alignItems: 'center', marginTop: 80},
   emptyText: {fontSize: 16, color: COLORS.grey, marginTop: 12, marginBottom: 20},
   addBtnBig: {

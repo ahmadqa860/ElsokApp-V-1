@@ -4,11 +4,12 @@ import {StatusBar, I18nManager} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import COLORS from './src/consts/colors';
-import DetailsScreen from './src/views/screens/DetailsScreen';
-import DeleteScreen from './src/views/screens/DeleteScreen';
-import EditScreen from './src/views/screens/EditScreen';
-import MyProducts from './src/views/screens/MyProducts';
-import AddProductScreen from './src/views/screens/AddProductScreen';
+// Products pages are on hold — kept for future use (same as web frontend)
+// import DetailsScreen from './src/views/screens/DetailsScreen';
+// import DeleteScreen from './src/views/screens/DeleteScreen';
+// import EditScreen from './src/views/screens/EditScreen';
+// import MyProducts from './src/views/screens/MyProducts';
+// import AddProductScreen from './src/views/screens/AddProductScreen';
 import BottomNavigator from './src/views/navigation/BottomNavigator';
 import OnBoardScreen from './src/views/screens/OnBoardScreen';
 import SignupScreen from './src/views/screens/SignupScreen';
@@ -42,11 +43,13 @@ export default class App extends Component {
         <Stack.Navigator screenOptions={{headerShown: false}}>
           <Stack.Screen name="BoardScreen" component={OnBoardScreen}  />
           <Stack.Screen name="Home" component={BottomNavigator} />
+          {/* Products routes on hold — re-enable with the imports above
           <Stack.Screen name="DetailsScreen" component={DetailsScreen} />
           <Stack.Screen name="MyProducts" component={MyProducts} />
           <Stack.Screen name="AddProductScreen" component={AddProductScreen} />
           <Stack.Screen name="EditScreen" component={EditScreen} />
           <Stack.Screen name="DeleteScreen" component={DeleteScreen} />
+          */}
           <Stack.Screen name="SignupScreen" component={SignupScreen} />
           <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
           <Stack.Screen name="MyAccount" component={MyAccount} />

@@ -416,7 +416,7 @@ const styles = StyleSheet.create({
   textInput: {
     flex: 1,
     marginTop: Platform.OS === 'ios' ? 0 : -12,
-    paddingLeft: 10,
+    paddingStart: 10,
     color: '#05375a',
   },
   errorMsg: {

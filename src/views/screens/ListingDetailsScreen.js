@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 14,
-    marginLeft: 8,
+    marginStart: 8,
   },
   badgeSale: {backgroundColor: '#16a34a'},
   badgeRent: {backgroundColor: '#2563eb'},

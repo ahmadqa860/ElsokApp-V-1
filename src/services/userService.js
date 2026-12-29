@@ -217,10 +217,9 @@ export async function addProduct(
 
 export async function hasToken() {
   const token = await AsyncStorage.getItem(tokenKey)
-    .then(res => true)
-    .catch(res => false);
-  return token;
-  
+    .then(res => res)
+    .catch(res => null);
+  return !!token;
 }
 
 export async function deleteItem(id) {

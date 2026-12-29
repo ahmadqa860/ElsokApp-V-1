@@ -99,6 +99,11 @@ const ListingsScreen = ({navigation}) => {
             ]}>
             <Text style={styles.badgeText}>{listingTypeLabel(item.listing_type)}</Text>
           </View>
+          {item.images && item.images.length > 1 && (
+            <View style={styles.photoBadge}>
+              <Text style={styles.photoBadgeText}>📷 {item.images.length}</Text>
+            </View>
+          )}
         </View>
         <View style={styles.cardBody}>
           <Text style={styles.cardTitle} numberOfLines={1}>
@@ -246,7 +251,7 @@ const styles = StyleSheet.create({
   searchBtn: {
     width: 70,
     height: 48,
-    marginLeft: 10,
+    marginStart: 10,
     backgroundColor: 'rgba(255,255,255,0.2)',
     borderRadius: 14,
     borderWidth: 1,
@@ -266,7 +271,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     backgroundColor: COLORS.white,
     justifyContent: 'center',
-    marginLeft: 8,
+    marginStart: 8,
     elevation: 1,
   },
   chipActive: {backgroundColor: COLORS.primary},
@@ -296,6 +301,16 @@ const styles = StyleSheet.create({
   badgeSale: {backgroundColor: '#16a34a'},
   badgeRent: {backgroundColor: '#2563eb'},
   badgeText: {color: COLORS.white, fontSize: 12, fontWeight: 'bold'},
+  photoBadge: {
+    position: 'absolute',
+    bottom: 8,
+    left: 8,
+    backgroundColor: 'rgba(0,0,0,0.65)',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  photoBadgeText: {color: COLORS.white, fontSize: 11, fontWeight: 'bold'},
   cardBody: {padding: 12},
   cardTitle: {fontSize: 15, fontWeight: 'bold', color: COLORS.dark},
   cardSub: {fontSize: 12, color: COLORS.grey, marginTop: 4},

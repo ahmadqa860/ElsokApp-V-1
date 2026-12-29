@@ -77,6 +77,9 @@ const ListingFormScreen = ({route, navigation}) => {
           Object.keys(EMPTY_DATA).forEach(f => {
             if (listing[f] != null) filled[f] = listing[f];
           });
+          if (listing.city && listing.city.name != null) {
+            filled.city_id = listing.city.name;
+          }
           setData(filled);
           setExistingImages(listing.images || []);
         }
@@ -118,6 +121,9 @@ const ListingFormScreen = ({route, navigation}) => {
     if (!data.listing_type) errs.listing_type = 'اختر نوع الإعلان';
     if (!data.property_type) errs.property_type = 'اختر نوع العقار';
     if (!data.price || Number(data.price) <= 0) errs.price = 'أدخل السعر';
+    if (data.price && Number(data.price) > 999999) {
+      errs.price = 'السعر يجب أن يكون أقل من 1,000,000';
+    }
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -132,7 +138,7 @@ const ListingFormScreen = ({route, navigation}) => {
     try {
       const payload = {...data, city_id: data.city_id || null};
       if (isEdit) {
-        await updateListing(existing.id, payload, newImages);
+        await updateListing(existing.id, payload);
       } else {
         await createListing(payload, newImages);
       }
@@ -228,9 +234,11 @@ const ListingFormScreen = ({route, navigation}) => {
             data={cities}
             defaultButtonText="اختر"
             defaultValue={
-              cities.find(c => String(c.id) === String(data.city_id)) || null
+              cities.find(
+                c => String(c.arb_name || c.eng_name) === String(data.city_id),
+              ) || null
             }
-            onSelect={city => set('city_id', city.id)}
+            onSelect={city => set('city_id', city.arb_name || city.eng_name)}
             buttonTextAfterSelection={city => city.arb_name || city.eng_name}
             rowTextForSelection={city => city.arb_name || city.eng_name}
             buttonStyle={styles.dropdownButton}
@@ -265,9 +273,10 @@ const ListingFormScreen = ({route, navigation}) => {
           />
         </View>
 
+        {!isEdit && (
         <View style={styles.field}>
           <Text style={styles.label}>صور العقار</Text>
-          {isEdit && existingImages.length > 0 && (
+          {existingImages.length > 0 && (
             <Text style={styles.hint}>الصور الحالية ستبقى، يمكنك إضافة صور جديدة</Text>
           )}
           <View style={styles.imagesRow}>
@@ -294,6 +303,7 @@ const ListingFormScreen = ({route, navigation}) => {
             )}
           </View>
         </View>
+        )}
 
         <TouchableOpacity
           style={[styles.submitBtn, loading && {opacity: 0.7}]}
@@ -349,8 +359,8 @@ const styles = StyleSheet.create({
   },
   textArea: {minHeight: 110},
   row: {flexDirection: 'row'},
-  half: {flex: 1, marginLeft: 8},
-  third: {flex: 1, marginLeft: 8},
+  half: {flex: 1, marginStart: 8},
+  third: {flex: 1, marginStart: 8},
   dropdownButton: {
     width: '100%',
     height: 46,
@@ -366,7 +376,7 @@ const styles = StyleSheet.create({
   errorMsg: {color: '#dc2626', fontSize: 12, marginTop: 4},
   imagesRow: {flexDirection: 'row', flexWrap: 'wrap'},
   imageThumbWrap: {position: 'relative'},
-  imageThumb: {height: 72, width: 72, borderRadius: 10, marginLeft: 8, marginBottom: 8},
+  imageThumb: {height: 72, width: 72, borderRadius: 10, marginStart: 8, marginBottom: 8},
   removeBadge: {
     position: 'absolute',
     top: -4,
@@ -388,7 +398,7 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 8,
+    marginStart: 8,
     marginBottom: 8,
   },
   addImageText: {fontSize: 11, color: COLORS.primary, fontWeight: '600'},
