@@ -83,8 +83,17 @@ const MyListingsScreen = ({navigation}) => {
               {item.title}
             </Text>
             <Text style={styles.cardSub} numberOfLines={1}>
+              <Text
+                style={
+                  item.listing_type === 'sale'
+                    ? styles.typeSale
+                    : styles.typeRent
+                }>
+                {listingTypeLabel(item.listing_type)}
+              </Text>
+              {' • '}
               {propertyTypeLabel(item.property_type)}
-              {item.city ? ` • ${item.city.arb_name || item.city.eng_name}` : ''}
+              {item.city ? ` • ${item.city.arb_name || item.city.name || item.city.eng_name}` : ''}
             </Text>
             <Text style={styles.cardPrice}>
               {Number(item.price).toLocaleString('en')} {currencyLabel(item.currency)}
@@ -194,6 +203,12 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     marginBottom: 14,
     elevation: 2,
+    shadowColor: '#0f172a',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: {width: 0, height: 2},
+    borderWidth: 1,
+    borderColor: '#eef2f7',
     overflow: 'hidden',
   },
   cardMain: {flexDirection: 'row', padding: 12, alignItems: 'center'},
@@ -206,6 +221,8 @@ const styles = StyleSheet.create({
   cardInfo: {flex: 1, marginHorizontal: 12},
   cardTitle: {fontSize: 15, fontWeight: 'bold', color: COLORS.dark},
   cardSub: {fontSize: 12, color: COLORS.grey, marginTop: 3},
+  typeSale: {color: '#16a34a', fontWeight: 'bold'},
+  typeRent: {color: '#2563eb', fontWeight: 'bold'},
   cardPrice: {fontSize: 14, fontWeight: 'bold', color: COLORS.primary, marginTop: 4},
   cardActions: {
     flexDirection: 'row',

@@ -27,6 +27,7 @@ const ListingDetailsScreen = ({route, navigation}) => {
   const [listing, setListing] = useState(initialListing || null);
   const [contact, setContact] = useState(null);
   const [contactError, setContactError] = useState(false);
+  const [currentImage, setCurrentImage] = useState(0);
 
   useEffect(() => {
     const id = initialListing && initialListing.id;
@@ -52,11 +53,14 @@ const ListingDetailsScreen = ({route, navigation}) => {
 
   const images = (listing.images || []).map(img => listingImageUrl(img.img_src));
 
-  const Spec = ({label, value}) =>
+  const Spec = ({label, value, icon}) =>
     value != null && value !== '' ? (
       <View style={styles.specItem}>
+        {icon ? <Text style={styles.specIcon}>{icon}</Text> : null}
         <Text style={styles.specLabel}>{label}</Text>
-        <Text style={styles.specValue}>{value}</Text>
+        <Text style={styles.specValue} numberOfLines={2}>
+          {value}
+        </Text>
       </View>
     ) : null;
 
@@ -77,15 +81,35 @@ const ListingDetailsScreen = ({route, navigation}) => {
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {images.length > 0 ? (
-          <ScrollView
-            horizontal
-            pagingEnabled
-            showsHorizontalScrollIndicator={false}
-            style={styles.gallery}>
-            {images.map((uri, i) => (
-              <Image key={i} source={{uri}} style={styles.galleryImage} />
-            ))}
-          </ScrollView>
+          <View>
+            <ScrollView
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              style={styles.gallery}
+              onMomentumScrollEnd={e =>
+                setCurrentImage(
+                  Math.round(e.nativeEvent.contentOffset.x / width),
+                )
+              }>
+              {images.map((uri, i) => (
+                <Image key={i} source={{uri}} style={styles.galleryImage} />
+              ))}
+            </ScrollView>
+            {images.length > 1 && (
+              <View style={styles.dotsRow}>
+                {images.map((_, i) => (
+                  <View
+                    key={i}
+                    style={[
+                      styles.dot,
+                      i === currentImage && styles.dotActive,
+                    ]}
+                  />
+                ))}
+              </View>
+            )}
+          </View>
         ) : (
           <View style={[styles.gallery, styles.galleryPlaceholder]}>
             <Text style={{fontSize: 60}}>🏠</Text>
@@ -112,24 +136,34 @@ const ListingDetailsScreen = ({route, navigation}) => {
           </View>
 
           <Text style={styles.title}>{listing.title}</Text>
-          <Text style={styles.price}>
-            {Number(listing.price).toLocaleString('en')} {currencyLabel(listing.currency)}
-          </Text>
+          <View style={styles.priceRow}>
+            <Text style={styles.price}>
+              {Number(listing.price).toLocaleString('en')}
+            </Text>
+            <View style={styles.currencyChip}>
+              <Text style={styles.currencyChipText}>{currencyLabel(listing.currency)}</Text>
+            </View>
+          </View>
 
           <View style={styles.specGrid}>
-            <Spec label="غرف النوم" value={listing.bedrooms} />
-            <Spec label="الحمامات" value={listing.bathrooms} />
-            <Spec label="المساحة" value={listing.area_size ? `${listing.area_size} م²` : null} />
+            <Spec label="غرف النوم" value={listing.bedrooms} icon="🛏" />
+            <Spec label="الحمامات" value={listing.bathrooms} icon="🚿" />
+            <Spec
+              label="المساحة"
+              value={listing.area_size ? `${listing.area_size} م²` : null}
+              icon="📐"
+            />
             <Spec
               label="المدينة"
               value={
                 listing.city
-                  ? listing.city.arb_name || listing.city.eng_name
+                  ? listing.city.arb_name || listing.city.name || listing.city.eng_name
                   : null
               }
+              icon="📍"
             />
-            <Spec label="الحي" value={listing.neighborhood} />
-            <Spec label="العنوان" value={listing.address} />
+            <Spec label="الحي" value={listing.neighborhood} icon="🏘" />
+            <Spec label="العنوان" value={listing.address} icon="🗺" />
           </View>
 
           {listing.description ? (
@@ -143,9 +177,16 @@ const ListingDetailsScreen = ({route, navigation}) => {
             <Text style={styles.sectionTitle}>معلومات التواصل</Text>
             {contact ? (
               <>
-                <View style={styles.contactRow}>
-                  <Text style={styles.contactLabel}>الاسم</Text>
-                  <Text style={styles.contactValue}>{contact.name}</Text>
+                <View style={styles.sellerRow}>
+                  <View style={styles.avatar}>
+                    <Text style={styles.avatarText}>
+                      {(contact.name || '؟').trim().charAt(0)}
+                    </Text>
+                  </View>
+                  <View style={{flex: 1}}>
+                    <Text style={styles.sellerName}>{contact.name}</Text>
+                    <Text style={styles.sellerRole}>البائع</Text>
+                  </View>
                 </View>
                 {contact.mobile ? (
                   <TouchableOpacity
@@ -200,6 +241,21 @@ const styles = StyleSheet.create({
   galleryImage: {width, height: width * 0.75, resizeMode: 'cover'},
   galleryPlaceholder: {justifyContent: 'center', alignItems: 'center'},
   galleryHint: {textAlign: 'center', color: COLORS.grey, fontSize: 12, marginTop: 6},
+  dotsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 8,
+    backgroundColor: COLORS.light,
+  },
+  dot: {
+    height: 7,
+    width: 7,
+    borderRadius: 4,
+    backgroundColor: '#cbd5e1',
+    marginHorizontal: 4,
+  },
+  dotActive: {backgroundColor: COLORS.primary, width: 18},
   body: {padding: 18},
   badgeRow: {flexDirection: 'row', marginBottom: 10},
   badge: {
@@ -219,18 +275,46 @@ const styles = StyleSheet.create({
   },
   badgeTypeText: {color: COLORS.dark, fontSize: 13, fontWeight: 'bold'},
   title: {fontSize: 22, fontWeight: 'bold', color: COLORS.dark},
-  price: {fontSize: 24, fontWeight: 'bold', color: COLORS.primary, marginTop: 6},
+  priceRow: {flexDirection: 'row', alignItems: 'center', marginTop: 8},
+  price: {fontSize: 26, fontWeight: 'bold', color: COLORS.primary},
+  currencyChip: {
+    backgroundColor: COLORS.secondary,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+    marginStart: 10,
+  },
+  currencyChipText: {color: COLORS.primary, fontSize: 13, fontWeight: 'bold'},
   specGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     marginTop: 18,
-    backgroundColor: COLORS.light,
-    borderRadius: 14,
-    padding: 12,
   },
-  specItem: {width: '33.33%', paddingVertical: 8, alignItems: 'center'},
-  specLabel: {fontSize: 12, color: COLORS.grey},
-  specValue: {fontSize: 15, fontWeight: 'bold', color: COLORS.dark, marginTop: 3},
+  specItem: {
+    width: '33.33%',
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: '#eef2f7',
+    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 4,
+    marginBottom: 10,
+    alignItems: 'center',
+    elevation: 1,
+    shadowColor: '#0f172a',
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    shadowOffset: {width: 0, height: 2},
+  },
+  specIcon: {fontSize: 18, marginBottom: 2},
+  specLabel: {fontSize: 11, color: COLORS.grey},
+  specValue: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: COLORS.dark,
+    marginTop: 3,
+    textAlign: 'center',
+  },
   section: {marginTop: 22},
   sectionTitle: {fontSize: 17, fontWeight: 'bold', color: COLORS.dark, marginBottom: 8},
   description: {fontSize: 15, color: '#444', lineHeight: 24},
@@ -251,6 +335,25 @@ const styles = StyleSheet.create({
   contactLabel: {fontSize: 14, color: COLORS.grey},
   contactValue: {fontSize: 15, fontWeight: 'bold', color: COLORS.dark},
   contactError: {fontSize: 14, color: COLORS.grey, textAlign: 'center', paddingVertical: 10},
+  sellerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e5e5',
+  },
+  avatar: {
+    height: 44,
+    width: 44,
+    borderRadius: 22,
+    backgroundColor: COLORS.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginEnd: 12,
+  },
+  avatarText: {color: COLORS.white, fontSize: 20, fontWeight: 'bold'},
+  sellerName: {fontSize: 16, fontWeight: 'bold', color: COLORS.dark},
+  sellerRole: {fontSize: 12, color: COLORS.grey, marginTop: 2},
 });
 
 export default ListingDetailsScreen;

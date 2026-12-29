@@ -156,6 +156,7 @@ const ListingFormScreen = ({route, navigation}) => {
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
       <SelectDropdown
+        key={String(data[field] ?? '')}
         data={options}
         defaultButtonText="اختر"
         defaultValue={
@@ -231,6 +232,7 @@ const ListingFormScreen = ({route, navigation}) => {
         <View style={styles.field}>
           <Text style={styles.label}>المدينة</Text>
           <SelectDropdown
+            key={String(data.city_id ?? '')}
             data={cities}
             defaultButtonText="اختر"
             defaultValue={
@@ -349,10 +351,11 @@ const styles = StyleSheet.create({
   label: {fontSize: 14, fontWeight: '600', color: COLORS.dark, marginBottom: 6},
   input: {
     borderWidth: 1,
-    borderColor: COLORS.light,
+    borderColor: '#e2e8f0',
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
+    minHeight: 50,
     fontSize: 15,
     color: COLORS.dark,
     backgroundColor: '#fafafa',
@@ -363,11 +366,11 @@ const styles = StyleSheet.create({
   third: {flex: 1, marginStart: 8},
   dropdownButton: {
     width: '100%',
-    height: 46,
+    height: 50,
     borderRadius: 12,
     backgroundColor: '#fafafa',
     borderWidth: 1,
-    borderColor: COLORS.light,
+    borderColor: '#e2e8f0',
   },
   dropdownButtonText: {fontSize: 14, color: COLORS.dark, textAlign: 'right'},
   dropdownBorder: {borderRadius: 12},
@@ -405,18 +408,23 @@ const styles = StyleSheet.create({
   hint: {fontSize: 12, color: COLORS.grey, marginBottom: 6},
   submitBtn: {
     backgroundColor: COLORS.primary,
-    height: 52,
-    borderRadius: 12,
+    height: 54,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 16,
+    elevation: 3,
+    shadowColor: COLORS.primary,
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    shadowOffset: {width: 0, height: 3},
   },
   submitText: {color: COLORS.white, fontSize: 17, fontWeight: 'bold'},
   cancelBtn: {
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: COLORS.primary,
-    height: 52,
-    borderRadius: 12,
+    height: 54,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 12,

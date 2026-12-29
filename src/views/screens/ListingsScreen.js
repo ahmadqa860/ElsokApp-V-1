@@ -111,7 +111,7 @@ const ListingsScreen = ({navigation}) => {
           </Text>
           <Text style={styles.cardSub} numberOfLines={1}>
             {propertyTypeLabel(item.property_type)}
-            {item.city ? ` • ${item.city.arb_name || item.city.eng_name}` : ''}
+            {item.city ? ` • ${item.city.arb_name || item.city.name || item.city.eng_name}` : ''}
           </Text>
           <View style={styles.cardFooter}>
             <Text style={styles.cardPrice}>
@@ -189,6 +189,12 @@ const ListingsScreen = ({navigation}) => {
           </TouchableOpacity>
         ))}
       </ScrollView>
+
+      {!loading && (
+        <Text style={styles.resultCount}>
+          {listings.length === 0 ? 'لا توجد نتائج' : `${listings.length} إعلان`}
+        </Text>
+      )}
 
       {loading ? (
         <View style={styles.loadingWrap}>
@@ -277,6 +283,14 @@ const styles = StyleSheet.create({
   chipActive: {backgroundColor: COLORS.primary},
   chipText: {fontSize: 14, color: COLORS.dark, fontWeight: '600'},
   chipTextActive: {color: COLORS.white},
+  resultCount: {
+    fontSize: 13,
+    color: COLORS.grey,
+    fontWeight: '600',
+    paddingHorizontal: 24,
+    marginTop: 4,
+    marginBottom: 2,
+  },
   loadingWrap: {flex: 1, justifyContent: 'center', alignItems: 'center'},
   listContent: {paddingHorizontal: 14, paddingBottom: 30},
   card: {
@@ -285,10 +299,16 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     margin: 8,
     elevation: 3,
+    shadowColor: '#0f172a',
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: {width: 0, height: 3},
+    borderWidth: 1,
+    borderColor: '#eef2f7',
     overflow: 'hidden',
   },
-  imageWrap: {height: 150, backgroundColor: COLORS.light},
-  cardImage: {height: 150, width: '100%'},
+  imageWrap: {height: 160, backgroundColor: COLORS.light},
+  cardImage: {height: 160, width: '100%'},
   imagePlaceholder: {justifyContent: 'center', alignItems: 'center'},
   badge: {
     position: 'absolute',
