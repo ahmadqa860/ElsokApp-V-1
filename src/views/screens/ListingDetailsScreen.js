@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import COLORS from '../../consts/colors';
+import {getLikedIds, toggleLike} from '../../services/likesService';
 import {
   getListing,
   getListingContact,
@@ -28,9 +29,13 @@ const ListingDetailsScreen = ({route, navigation}) => {
   const [contact, setContact] = useState(null);
   const [contactError, setContactError] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
+  const [liked, setLiked] = useState(false);
 
   useEffect(() => {
     const id = initialListing && initialListing.id;
+    if (id) {
+      getLikedIds().then(ids => setLiked(ids.includes(Number(id))));
+    }
     if (!id) return;
     getListing(id).then(data => {
       if (data && data.id) setListing(data);
@@ -52,6 +57,11 @@ const ListingDetailsScreen = ({route, navigation}) => {
   }
 
   const images = (listing.images || []).map(img => listingImageUrl(img.img_src));
+
+  const onToggleLike = async () => {
+    if (!listing || !listing.id) return;
+    setLiked(await toggleLike(listing.id));
+  };
 
   const Spec = ({label, value, icon}) =>
     value != null && value !== '' ? (
@@ -76,7 +86,12 @@ const ListingDetailsScreen = ({route, navigation}) => {
         <Text style={styles.headerTitle} numberOfLines={1}>
           {listing.title}
         </Text>
-        <View style={{width: 40}} />
+        <TouchableOpacity
+          onPress={onToggleLike}
+          style={styles.likeBtn}
+          hitSlop={{top: 8, bottom: 8, left: 8, right: 8}}>
+          <Text style={{fontSize: 20}}>{liked ? '❤️' : '🤍'}</Text>
+        </TouchableOpacity>
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -237,6 +252,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerTitle: {fontSize: 17, fontWeight: 'bold', flex: 1, textAlign: 'center'},
+  likeBtn: {
+    height: 38,
+    width: 38,
+    borderRadius: 19,
+    backgroundColor: COLORS.light,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   gallery: {height: width * 0.75, backgroundColor: COLORS.light},
   galleryImage: {width, height: width * 0.75, resizeMode: 'cover'},
   galleryPlaceholder: {justifyContent: 'center', alignItems: 'center'},

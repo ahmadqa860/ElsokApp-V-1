@@ -1,4 +1,33 @@
 {
   "name": "ElsokApp",
-  "displayName": "ElsokApp"
+  "displayName": "السوق",
+  "expo": {
+    "name": "السوق",
+    "slug": "elsok-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "owner": "elsokapp",
+    "ios": {
+      "bundleIdentifier": "com.elsokapp.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "نحتاج موقعك لعرض العقارات القريبة منك",
+        "NSPhotoLibraryUsageDescription": "نحتاج الوصول إلى صورك لإضافة صور الإعلان",
+        "NSPhotoLibraryAddUsageDescription": "نحتاج الوصول إلى صورك لحفظ الصور",
+        "NSCameraUsageDescription": "نحتاج الكاميرا لالتقاط صور الإعلان"
+      }
+    },
+    "android": {
+      "package": "com.elsokapp",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "879c80c3-a35b-4ab3-85eb-d78017ce1cc0"
+      }
+    }
+  }
 }

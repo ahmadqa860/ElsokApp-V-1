@@ -9,6 +9,7 @@ import SignIn from '../screens/SigninScreen';
 import MyAccount from '../screens/MyAccount';
 import AboutScreen from '../screens/AboutScreen';
 import ComingSoonScreen from '../screens/ComingSoonScreen';
+import LikedListingsScreen from '../screens/LikedListingsScreen';
 import bottomNavIcons from '../../consts/bottomNavIcons';
 
 
@@ -108,7 +109,7 @@ const BottomNavigator = () => {
       />
       <Tab.Screen
         name="أحببت"
-        component={ComingSoonScreen}
+        component={LikedListingsScreen}
         options={{
           tabBarIcon: ({color}) => (
             <View style={style.tabIcon}>
