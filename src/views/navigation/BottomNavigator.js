@@ -8,8 +8,8 @@ import ListingsScreen from '../screens/ListingsScreen';
 import SignIn from '../screens/SigninScreen';
 import MyAccount from '../screens/MyAccount';
 import AboutScreen from '../screens/AboutScreen';
-import ComingSoonScreen from '../screens/ComingSoonScreen';
 import LikedListingsScreen from '../screens/LikedListingsScreen';
+import MyListingsScreen from '../screens/MyListingsScreen';
 import bottomNavIcons from '../../consts/bottomNavIcons';
 
 
@@ -22,7 +22,7 @@ const Tab = createBottomTabNavigator();
 const BottomNavigator = () => {
 
 
-  const [userData, setUserData] = useState([null]);
+  const [userData, setUserData] = useState(null);
   useEffect(() => {
 
     async function fetchUserData() {
@@ -121,20 +121,22 @@ const BottomNavigator = () => {
           ),
         }}
       />
+      { userData && (
       <Tab.Screen
-        name="الخريطة"
-        component={ComingSoonScreen}
+        name="إعلاناتي"
+        component={MyListingsScreen}
         options={{
           tabBarIcon: ({color}) => (
             <View style={style.tabIcon}>
               <Image
-                source={bottomNavIcons[3].image}
+                source={require('../../assets/core-img/dashboard.png')}
                 style={style.tabIconImage}
               />
             </View>
           ),
         }}
       />
+      )}
     </Tab.Navigator>
   );
 };

@@ -20,17 +20,9 @@ import ListingDetailsScreen from './src/views/screens/ListingDetailsScreen';
 import MyListingsScreen from './src/views/screens/MyListingsScreen';
 import ListingFormScreen from './src/views/screens/ListingFormScreen';
 
-import Test from './src/views/screens/Test';
-
 const Stack = createStackNavigator();
 
 export default class App extends Component {
-  state = {
-    isReady: false,
-    user: true,
-    valid: '',
-  };
-
   componentDidMount() {
     I18nManager.forceRTL(true);
   }
@@ -57,8 +49,6 @@ export default class App extends Component {
           <Stack.Screen name="ListingDetailsScreen" component={ListingDetailsScreen} />
           <Stack.Screen name="MyListingsScreen" component={MyListingsScreen} />
           <Stack.Screen name="ListingFormScreen" component={ListingFormScreen} />
-          
-          <Stack.Screen name="Test" component={Test} />
         </Stack.Navigator>
       </NavigationContainer>
     );
