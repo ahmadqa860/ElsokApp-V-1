@@ -1,51 +1,33 @@
 import {apiUrl, header} from '../config.json';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {getToken, setToken, clearToken} from './tokenStorage';
 
-let tokenKey = 'elsok-token';
-
-const setTokenData = async tokenData => {
-  const res = await AsyncStorage.setItem(tokenKey, tokenData)
-    .then(response => response)
-    .then(json => json)
-    .catch(err => err);
-  return res;
-};
+function authHeaders(token) {
+  return {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/json',
+  };
+}
 
 export async function getUserInfo() {
-  const tokenData = await AsyncStorage.getItem(tokenKey)
-    .then(response => response)
-    .then(json => json)
-    .catch(err => err);
-  if (hasToken() && tokenData !== null) {
+  const tokenData = await getToken();
+  if (tokenData) {
     const response = await fetch(`${apiUrl}/user/profile`, {
       method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${tokenData}`,
-        Accept: 'application/json',
-      },
+      headers: authHeaders(tokenData),
     });
-    const json = await response.json();
-    return json;
+    return response.json();
   }
 }
 
 export async function getUserProducts() {
-  const tokenData = await AsyncStorage.getItem(tokenKey)
-    .then(response => response)
-    .then(json => json)
-    .catch(err => err);
-  if (hasToken() && tokenData !== null) {
+  const tokenData = await getToken();
+  if (tokenData) {
     const response = await fetch(`${apiUrl}/seller-products`, {
       method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${tokenData}`,
-        Accept: 'application/json',
-      },
+      headers: authHeaders(tokenData),
     });
-    const json = await response.json();
-    return json;
+    return response.json();
   }
 }
 
@@ -60,16 +42,15 @@ export async function login(email, password) {
     body: JSON.stringify(data),
   })
     .then(res => res.json())
-    .then(data => {
+    .then(async data => {
       if (data.error) {
         return false;
-      } else {
-        try {
-          setTokenData(data.success.token);
-          return data.success.token;
-        } catch (error) {
-          return false;
-        }
+      }
+      try {
+        await setToken(data.success.token);
+        return data.success.token;
+      } catch (error) {
+        return false;
       }
     })
     .catch(error => false);
@@ -78,9 +59,7 @@ export async function login(email, password) {
 }
 
 export async function logout() {
-  return await AsyncStorage.removeItem(tokenKey)
-    .then(res => res)
-    .catch(err => err);
+  return await clearToken();
 }
 
 export async function registerUser({email, password, password_confirmation}) {
@@ -98,16 +77,15 @@ export async function registerUser({email, password, password_confirmation}) {
     body: JSON.stringify(userData),
   })
     .then(res => res.json())
-    .then(data => {
+    .then(async data => {
       if (data.errors) {
         return false;
-      } else {
-        try {
-          setTokenData(data.success.token);
-          return true;
-        } catch (error) {
-          return false;
-        }
+      }
+      try {
+        await setToken(data.success.token);
+        return true;
+      } catch (error) {
+        return false;
       }
     })
     .catch(e => console.log(e));
@@ -127,33 +105,20 @@ export async function registerProfile(
     address: address,
     userType: userType,
   };
-  const tokenData = await AsyncStorage.getItem(tokenKey)
-    .then(response => response)
-    .then(json => json)
-    .catch(err => err);
+  const tokenData = await getToken();
 
-  if (hasToken() && tokenData !== null) {
+  if (tokenData) {
     const response = await fetch(`${apiUrl}/user/profile`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${tokenData}`,
-        Accept: 'application/json',
-      },
+      headers: authHeaders(tokenData),
       body: JSON.stringify(userData),
     })
       .then(res => res.json())
       .then(data => {
         if (data.errors) {
-          console.log(data.errors);
           return false;
-        } else {
-          try {
-            return true;
-          } catch (error) {
-            return false;
-          }
         }
+        return true;
       })
       .catch(e => false);
     return response;
@@ -162,11 +127,11 @@ export async function registerProfile(
 
 export async function addProduct(
   {imagesArray, categorie_id, product_title, product_description,product_price,device}
-) {  
+) {
 
   var bodyFormData = new FormData();
-  
-  
+
+
   imagesArray.forEach( (photo,index) => {
     bodyFormData.append('uploadImages'+index, {
       name: photo.fileName,
@@ -174,20 +139,17 @@ export async function addProduct(
       uri: photo.uri,
     })
   })
- 
+
   bodyFormData.append('categorie_id', categorie_id);
   bodyFormData.append('product_title', product_title);
   bodyFormData.append('product_description', product_description);
   bodyFormData.append('product_price', product_price);
   bodyFormData.append('device', device);
   bodyFormData.append('imagesNumber', imagesArray.length);
-  
-  const tokenData = await AsyncStorage.getItem(tokenKey)
-  .then(response => response)
-  .then(json => json)
-  .catch(err => err);
-  
-  if (hasToken() && tokenData !== null) {
+
+  const tokenData = await getToken();
+
+  if (tokenData) {
     const response = await fetch(`${apiUrl}/seller-products`, {
       method: 'POST',
       headers: {
@@ -201,33 +163,23 @@ export async function addProduct(
       .then(data => {
         if (data.errors) {
           return data.errors;
-        } else {
-          try {
-            return data;
-          } catch (error) {
-            return error;
-          }
         }
+        return data;
       })
       .catch(e => e);
     return response;
   }
-  
+
 }
 
 export async function hasToken() {
-  const token = await AsyncStorage.getItem(tokenKey)
-    .then(res => res)
-    .catch(res => null);
+  const token = await getToken();
   return !!token;
 }
 
 export async function deleteItem(id) {
-  const tokenData = await AsyncStorage.getItem(tokenKey)
-    .then(response => response)
-    .then(json => json)
-    .catch(err => err);
-  if (hasToken() && tokenData !== null) {
+  const tokenData = await getToken();
+  if (tokenData) {
     const response = await fetch(`${apiUrl}/seller-products/delete-product/${id}`, {
       method: 'POST',
       headers: {
@@ -237,7 +189,6 @@ export async function deleteItem(id) {
       .then(res => res)
       .then(json => json)
       .catch(err => err);
-    //const json = await response.json();
 
     return response;
   }

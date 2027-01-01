@@ -1,10 +1,8 @@
 import {apiUrl, storageUrl} from '../config.json';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-const tokenKey = 'elsok-token';
+import {getToken} from './tokenStorage';
 
 async function authHeaders() {
-  const token = await AsyncStorage.getItem(tokenKey);
+  const token = await getToken();
   return {
     Accept: 'application/json',
     Authorization: `Bearer ${token}`,

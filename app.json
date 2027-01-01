@@ -14,7 +14,10 @@
         "NSLocationWhenInUseUsageDescription": "نحتاج موقعك لعرض العقارات القريبة منك",
         "NSPhotoLibraryUsageDescription": "نحتاج الوصول إلى صورك لإضافة صور الإعلان",
         "NSPhotoLibraryAddUsageDescription": "نحتاج الوصول إلى صورك لحفظ الصور",
-        "NSCameraUsageDescription": "نحتاج الكاميرا لالتقاط صور الإعلان"
+        "NSCameraUsageDescription": "نحتاج الكاميرا لالتقاط صور الإعلان",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
       }
     },
     "android": {
