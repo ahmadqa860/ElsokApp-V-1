@@ -28,7 +28,13 @@ export async function getToken() {
 }
 
 export async function setToken(token) {
-  await Keychain.setGenericPassword('elsok-user', token, {service: SERVICE});
+  try {
+    await Keychain.setGenericPassword('elsok-user', token, {service: SERVICE});
+  } catch (error) {
+    // Keystore unavailable — fall back to legacy storage rather than
+    // failing the login.
+    await AsyncStorage.setItem(LEGACY_KEY, token);
+  }
 }
 
 export async function clearToken() {

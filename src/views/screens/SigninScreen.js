@@ -101,7 +101,6 @@ const SignInScreen = ({navigation}) => {
         password: password,
       };
 
-      
       const signInSuccess = await login(data.email, data.password);
 
       if(signInSuccess){
